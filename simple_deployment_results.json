@@ -1,0 +1,24 @@
+{
+  "timestamp": "2025-09-27T03:43:42.108282",
+  "deployment_results": {
+    "qdrant": {
+      "status": "failed",
+      "deployed_at": "2025-09-27T03:44:42.604755"
+    },
+    "neo4j": {
+      "status": "failed",
+      "deployed_at": "2025-09-27T03:44:42.873223"
+    },
+    "redis": {
+      "status": "failed",
+      "deployed_at": "2025-09-27T03:44:48.286637"
+    }
+  },
+  "summary": {
+    "total_services": 3,
+    "successful_deployments": 0,
+    "failed_deployments": 3,
+    "total_time_seconds": 66.17838072776794,
+    "overall_status": "FAILED"
+  }
+}

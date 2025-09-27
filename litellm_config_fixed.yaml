@@ -1,0 +1,19 @@
+model_list:
+  - model_name: gpt-4o-mini
+    litellm_params:
+      model: gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: test-echo
+    litellm_params:
+      model: echo
+      api_key: test
+
+general_settings:
+  master_key: litellm_proxy_key_123
+  database_url: "sqlite:///litellm.db"
+
+litellm_settings:
+  telemetry: false
+  success_callback: []
+  failure_callback: []

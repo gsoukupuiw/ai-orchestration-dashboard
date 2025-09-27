@@ -1,0 +1,71 @@
+# GitHub Repository Synchronization Configuration
+# This configuration file defines parameters for bidirectional synchronization
+# between local and GitHub repositories
+
+# Repository Configuration
+repository_name: ai-orchestration-system
+organization: null  # Set to organization name if using org repository
+private: true
+
+# Synchronization Settings
+sync_direction: bidirectional  # Options: push, pull, bidirectional
+sync_interval_minutes: 30
+conflict_resolution: local_precedence  # Options: local_precedence, remote_precedence, manual, timestamp_based
+
+# Backup Configuration
+backup_retention_days: 30
+
+# Large File Handling
+large_file_extensions:
+  - .bin
+  - .gguf
+  - .pt
+  - .pth
+  - .onnx
+  - .h5
+  - .pb
+  - .safetensors
+  - .pkl
+
+# Excluded Paths (not synchronized)
+excluded_paths:
+  - .venv
+  - venv
+  - __pycache__
+  - .pytest_cache
+  - logs
+  - .mypy_cache
+  - htmlcov
+  - .coverage
+  - node_modules
+  - dist
+  - build
+
+# Branch Protection Rules
+branch_protection:
+  required_approving_review_count: 1
+  dismiss_stale_reviews: true
+  require_code_owner_reviews: true
+  enforce_admins: false
+  required_status_checks:
+    - CI/CD Pipeline
+    - Security Scan
+    - Documentation Build
+    - Test Coverage
+
+# Webhook Configuration (optional)
+webhooks:
+  enabled: false
+  endpoints: []
+
+# Advanced Settings
+auto_merge_pull_requests: false
+delete_branch_after_merge: true
+enable_vulnerability_alerts: true
+enable_automated_security_fixes: true
+
+# Notification Settings
+notifications:
+  email_enabled: false
+  slack_enabled: false
+  discord_enabled: false

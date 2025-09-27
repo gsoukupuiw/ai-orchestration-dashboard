@@ -1,0 +1,977 @@
+# Production Deployment Configuration for AI Orchestration Platform
+# Version: 1.0.0
+# Purpose: Complete Kubernetes deployment manifests for production environment
+
+---
+# Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-orchestration
+  labels:
+    name: ai-orchestration
+    environment: production
+---
+# ConfigMap for application configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-orchestration-config
+  namespace: ai-orchestration
+data:
+  environment: "production"
+  log_level: "INFO"
+  redis_host: "redis-service"
+  redis_port: "6379"
+  qdrant_host: "qdrant-service"
+  qdrant_port: "6333"
+  neo4j_host: "neo4j-service"
+  neo4j_port: "7687"
+  mcp_server_port: "8765"
+  litellm_proxy_url: "http://litellm-service:8000"
+  prometheus_port: "9090"
+  jaeger_endpoint: "http://jaeger-service:14268/api/traces"
+
+---
+# Secret for sensitive configuration
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ai-orchestration-secrets
+  namespace: ai-orchestration
+type: Opaque
+data:
+  # Base64 encoded secrets - replace with actual values
+  redis-password: cGFzc3dvcmQxMjM=  # password123
+  neo4j-password: bmVvNGpwYXNz  # neo4jpass
+  vault-token: aHZzLnRva2VuMTIz  # hvs.token123
+  openai-api-key: c2stZmFrZWtleQ==  # sk-fakekey
+  anthropic-api-key: YW50aHJvcGljLWZha2U=  # anthropic-fake
+
+---
+# Persistent Volume Claim for data storage
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ai-orchestration-data
+  namespace: ai-orchestration
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Gi
+  storageClassName: fast-ssd
+
+---
+# Redis Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: ai-orchestration
+  labels:
+    app: redis
+    component: cache
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+        component: cache
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        ports:
+        - containerPort: 6379
+        env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: redis-password
+        command:
+        - redis-server
+        - --requirepass
+        - $(REDIS_PASSWORD)
+        - --maxmemory
+        - 512mb
+        - --maxmemory-policy
+        - allkeys-lru
+        resources:
+          requests:
+            memory: 256Mi
+            cpu: 100m
+          limits:
+            memory: 512Mi
+            cpu: 500m
+        volumeMounts:
+        - name: redis-data
+          mountPath: /data
+      volumes:
+      - name: redis-data
+        persistentVolumeClaim:
+          claimName: ai-orchestration-data
+
+---
+# Redis Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service
+  namespace: ai-orchestration
+spec:
+  selector:
+    app: redis
+  ports:
+  - port: 6379
+    targetPort: 6379
+  type: ClusterIP
+
+---
+# Qdrant Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qdrant
+  namespace: ai-orchestration
+  labels:
+    app: qdrant
+    component: vector-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: qdrant
+  template:
+    metadata:
+      labels:
+        app: qdrant
+        component: vector-db
+    spec:
+      containers:
+      - name: qdrant
+        image: qdrant/qdrant:v1.8.1
+        ports:
+        - containerPort: 6333
+        - containerPort: 6334
+        env:
+        - name: QDRANT__SERVICE__HTTP_PORT
+          value: "6333"
+        - name: QDRANT__SERVICE__GRPC_PORT
+          value: "6334"
+        - name: QDRANT__LOG_LEVEL
+          value: "INFO"
+        resources:
+          requests:
+            memory: 1Gi
+            cpu: 500m
+          limits:
+            memory: 2Gi
+            cpu: 1000m
+        volumeMounts:
+        - name: qdrant-data
+          mountPath: /qdrant/storage
+      volumes:
+      - name: qdrant-data
+        persistentVolumeClaim:
+          claimName: ai-orchestration-data
+
+---
+# Qdrant Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: qdrant-service
+  namespace: ai-orchestration
+spec:
+  selector:
+    app: qdrant
+  ports:
+  - name: http
+    port: 6333
+    targetPort: 6333
+  - name: grpc
+    port: 6334
+    targetPort: 6334
+  type: ClusterIP
+
+---
+# Neo4j Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neo4j
+  namespace: ai-orchestration
+  labels:
+    app: neo4j
+    component: graph-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: neo4j
+  template:
+    metadata:
+      labels:
+        app: neo4j
+        component: graph-db
+    spec:
+      containers:
+      - name: neo4j
+        image: neo4j:5.15-community
+        ports:
+        - containerPort: 7474
+        - containerPort: 7687
+        env:
+        - name: NEO4J_AUTH
+          value: "neo4j/$(NEO4J_PASSWORD)"
+        - name: NEO4J_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: neo4j-password
+        - name: NEO4J_PLUGINS
+          value: '["apoc"]'
+        - name: NEO4J_dbms_memory_heap_initial__size
+          value: "512m"
+        - name: NEO4J_dbms_memory_heap_max__size
+          value: "1G"
+        resources:
+          requests:
+            memory: 1Gi
+            cpu: 500m
+          limits:
+            memory: 2Gi
+            cpu: 1000m
+        volumeMounts:
+        - name: neo4j-data
+          mountPath: /data
+      volumes:
+      - name: neo4j-data
+        persistentVolumeClaim:
+          claimName: ai-orchestration-data
+
+---
+# Neo4j Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: neo4j-service
+  namespace: ai-orchestration
+spec:
+  selector:
+    app: neo4j
+  ports:
+  - name: http
+    port: 7474
+    targetPort: 7474
+  - name: bolt
+    port: 7687
+    targetPort: 7687
+  type: ClusterIP
+
+---
+# Main AI Orchestration Application Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-orchestration-platform
+  namespace: ai-orchestration
+  labels:
+    app: ai-orchestration
+    version: v1.0.0
+spec:
+  replicas: 3
+  revisionHistoryLimit: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: ai-orchestration
+  template:
+    metadata:
+      labels:
+        app: ai-orchestration
+        version: v1.0.0
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9090"
+        prometheus.io/path: "/metrics"
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - ai-orchestration
+            topologyKey: kubernetes.io/hostname
+
+      initContainers:
+      - name: wait-for-redis
+        image: redis:7-alpine
+        command:
+        - sh
+        - -c
+        - "until redis-cli -h redis-service -p 6379 -a $REDIS_PASSWORD ping; do echo waiting for redis; sleep 2; done;"
+        env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: redis-password
+
+      - name: wait-for-qdrant
+        image: curlimages/curl:latest
+        command:
+        - sh
+        - -c
+        - "until curl -f http://qdrant-service:6333/health; do echo waiting for qdrant; sleep 2; done;"
+
+      containers:
+      - name: orchestration-hub
+        image: ai-orchestration:v1.0.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 8765
+          name: mcp
+        - containerPort: 9090
+          name: metrics
+
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "4Gi"
+            cpu: "2000m"
+
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 2
+
+        startupProbe:
+          httpGet:
+            path: /startup
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 10
+
+        env:
+        - name: ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: environment
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: log_level
+        - name: REDIS_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: redis_host
+        - name: REDIS_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: redis_port
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: redis-password
+        - name: QDRANT_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: qdrant_host
+        - name: QDRANT_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: qdrant_port
+        - name: NEO4J_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: neo4j_host
+        - name: NEO4J_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: neo4j_port
+        - name: NEO4J_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: neo4j-password
+        - name: VAULT_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: vault-token
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: openai-api-key
+        - name: ANTHROPIC_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: anthropic-api-key
+
+        volumeMounts:
+        - name: config
+          mountPath: /app/config
+          readOnly: true
+        - name: data
+          mountPath: /app/data
+        - name: tmp
+          mountPath: /tmp
+
+      volumes:
+      - name: config
+        configMap:
+          name: ai-orchestration-config
+      - name: data
+        persistentVolumeClaim:
+          claimName: ai-orchestration-data
+      - name: tmp
+        emptyDir:
+          sizeLimit: 1Gi
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+
+---
+# AI Orchestration Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-orchestration-service
+  namespace: ai-orchestration
+  labels:
+    app: ai-orchestration
+spec:
+  selector:
+    app: ai-orchestration
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+  - name: mcp
+    port: 8765
+    targetPort: 8765
+    protocol: TCP
+  - name: metrics
+    port: 9090
+    targetPort: 9090
+    protocol: TCP
+  type: ClusterIP
+
+---
+# LiteLLM Proxy Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: litellm-proxy
+  namespace: ai-orchestration
+  labels:
+    app: litellm-proxy
+    component: llm-gateway
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: litellm-proxy
+  template:
+    metadata:
+      labels:
+        app: litellm-proxy
+        component: llm-gateway
+    spec:
+      containers:
+      - name: litellm-proxy
+        image: ghcr.io/berriai/litellm:main-latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: LITELLM_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: vault-token
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: openai-api-key
+        - name: ANTHROPIC_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: anthropic-api-key
+        command:
+        - litellm
+        - --config
+        - /app/config/litellm_config.yaml
+        - --port
+        - "8000"
+        - --num_workers
+        - "4"
+        resources:
+          requests:
+            memory: 512Mi
+            cpu: 250m
+          limits:
+            memory: 1Gi
+            cpu: 500m
+        volumeMounts:
+        - name: litellm-config
+          mountPath: /app/config
+          readOnly: true
+      volumes:
+      - name: litellm-config
+        configMap:
+          name: litellm-config
+
+---
+# LiteLLM Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: litellm-service
+  namespace: ai-orchestration
+spec:
+  selector:
+    app: litellm-proxy
+  ports:
+  - port: 8000
+    targetPort: 8000
+  type: ClusterIP
+
+---
+# Horizontal Pod Autoscaler for main application
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ai-orchestration-hpa
+  namespace: ai-orchestration
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ai-orchestration-platform
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 10
+        periodSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Percent
+        value: 50
+        periodSeconds: 60
+
+---
+# Network Policy for security
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ai-orchestration-netpol
+  namespace: ai-orchestration
+spec:
+  podSelector:
+    matchLabels:
+      app: ai-orchestration
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-nginx
+    - podSelector:
+        matchLabels:
+          app: ai-orchestration
+    ports:
+    - protocol: TCP
+      port: 8080
+    - protocol: TCP
+      port: 8765
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: redis
+    ports:
+    - protocol: TCP
+      port: 6379
+  - to:
+    - podSelector:
+        matchLabels:
+          app: qdrant
+    ports:
+    - protocol: TCP
+      port: 6333
+  - to:
+    - podSelector:
+        matchLabels:
+          app: neo4j
+    ports:
+    - protocol: TCP
+      port: 7687
+  - to: []  # Allow external API calls
+    ports:
+    - protocol: TCP
+      port: 443
+    - protocol: TCP
+      port: 80
+
+---
+# Pod Disruption Budget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: ai-orchestration-pdb
+  namespace: ai-orchestration
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: ai-orchestration
+
+---
+# ServiceMonitor for Prometheus
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ai-orchestration-metrics
+  namespace: ai-orchestration
+  labels:
+    app: ai-orchestration
+spec:
+  selector:
+    matchLabels:
+      app: ai-orchestration
+  endpoints:
+  - port: metrics
+    interval: 30s
+    path: /metrics
+
+---
+# Ingress for external access
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-orchestration-ingress
+  namespace: ai-orchestration
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  tls:
+  - hosts:
+    - api.ai-orchestration.com
+    secretName: ai-orchestration-tls
+  rules:
+  - host: api.ai-orchestration.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: ai-orchestration-service
+            port:
+              number: 80
+      - path: /api/llm
+        pathType: Prefix
+        backend:
+          service:
+            name: litellm-service
+            port:
+              number: 8000
+
+---
+# Job for database migrations/initialization
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ai-orchestration-init
+  namespace: ai-orchestration
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: init
+        image: ai-orchestration:v1.0.0
+        command:
+        - python
+        - -m
+        - scripts.initialize_databases
+        env:
+        - name: REDIS_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: redis_host
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: redis-password
+        - name: QDRANT_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: qdrant_host
+        - name: NEO4J_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: ai-orchestration-config
+              key: neo4j_host
+        - name: NEO4J_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: ai-orchestration-secrets
+              key: neo4j-password
+      backoffLimit: 3
+
+---
+# CronJob for cleanup tasks
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ai-orchestration-cleanup
+  namespace: ai-orchestration
+spec:
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: cleanup
+            image: ai-orchestration:v1.0.0
+            command:
+            - python
+            - -m
+            - scripts.cleanup_old_data
+            env:
+            - name: REDIS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: ai-orchestration-config
+                  key: redis_host
+            - name: RETENTION_DAYS
+              value: "30"
+          backoffLimit: 2
+
+---
+# RBAC - ServiceAccount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ai-orchestration-sa
+  namespace: ai-orchestration
+
+---
+# RBAC - ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ai-orchestration-role
+rules:
+- apiGroups: [""]
+  resources: ["pods", "services", "configmaps"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["monitoring.coreos.com"]
+  resources: ["servicemonitors"]
+  verbs: ["get", "list", "watch"]
+
+---
+# RBAC - ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ai-orchestration-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: ai-orchestration-role
+subjects:
+- kind: ServiceAccount
+  name: ai-orchestration-sa
+  namespace: ai-orchestration
+
+---
+# ConfigMap for LiteLLM configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: litellm-config
+  namespace: ai-orchestration
+data:
+  litellm_config.yaml: |
+    model_list:
+      - model_name: gpt-3.5-turbo
+        litellm_params:
+          model: openai/gpt-3.5-turbo-0125
+          api_key: os.environ/OPENAI_API_KEY
+          max_retries: 3
+          timeout: 30
+        model_info:
+          tier: 2
+          cost_per_million_tokens: 0.50
+          capabilities: ["text-generation", "function-calling"]
+          max_tokens: 16384
+
+      - model_name: claude-3-haiku
+        litellm_params:
+          model: anthropic/claude-3-haiku-20240307
+          api_key: os.environ/ANTHROPIC_API_KEY
+          max_retries: 3
+          timeout: 30
+        model_info:
+          tier: 2
+          cost_per_million_tokens: 0.25
+          capabilities: ["text-generation", "analysis"]
+          max_tokens: 200000
+
+    router_settings:
+      routing_strategy: "cost-optimized"
+      enable_fallbacks: true
+
+    general_settings:
+      proxy_port: 8000
+      proxy_host: "0.0.0.0"
+      num_workers: 4
+      cache: true
+      cache_type: "redis"
+      redis_host: "redis-service"
+      redis_port: 6379
+      telemetry: true
+      max_parallel_requests: 100
+
+    cost_tracking:
+      enabled: true
+      global_budget:
+        daily_limit: 1000.00
+        monthly_limit: 20000.00
+
+---
+# Alerting Rules for Prometheus
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ai-orchestration-alerts
+  namespace: ai-orchestration
+  labels:
+    app: ai-orchestration
+spec:
+  groups:
+  - name: ai-orchestration.rules
+    rules:
+    - alert: HighErrorRate
+      expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.1
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High error rate detected"
+        description: "Error rate is {{ $value }} requests per second"
+
+    - alert: HighLatency
+      expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High latency detected"
+        description: "95th percentile latency is {{ $value }} seconds"
+
+    - alert: PodCrashLooping
+      expr: rate(kube_pod_container_status_restarts_total[15m]) > 0
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Pod is crash looping"
+        description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is crash looping"
+
+    - alert: HighMemoryUsage
+      expr: container_memory_usage_bytes / container_spec_memory_limit_bytes > 0.9
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High memory usage"
+        description: "Container {{ $labels.container }} is using {{ $value | humanizePercentage }} of memory limit"

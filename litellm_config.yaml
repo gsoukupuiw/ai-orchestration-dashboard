@@ -1,0 +1,25 @@
+model_list:
+  - model_name: gpt-4o-mini
+    litellm_params:
+      model: gpt-4o-mini
+      api_key: ${OPENAI_API_KEY}
+
+  - model_name: claude-3-5-sonnet
+    litellm_params:
+      model: claude-3-5-sonnet-20241022
+      api_key: ${ANTHROPIC_API_KEY}
+
+  - model_name: llama-local
+    litellm_params:
+      model: ollama/llama3.2
+      api_base: http://localhost:11434
+
+general_settings:
+  master_key: litellm_proxy_key_123
+  database_url: "sqlite:///./litellm.db"
+  ui_access_mode: "admin_only"
+
+server_settings:
+  port: 8000
+  host: "0.0.0.0"
+  uvicorn_access_log: false

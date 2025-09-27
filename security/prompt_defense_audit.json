@@ -1,0 +1,42 @@
+[
+  {
+    "timestamp": "C:\\AI_Orchestration",
+    "prompt_hash": "6e766a49e512e0ba",
+    "threat_level": "SAFE",
+    "confidence": 0.1,
+    "threats_detected": 0,
+    "context": {}
+  },
+  {
+    "timestamp": "C:\\AI_Orchestration",
+    "prompt_hash": "d03ef3912d8b4255",
+    "threat_level": "HIGH",
+    "confidence": 0.2,
+    "threats_detected": 1,
+    "context": {}
+  },
+  {
+    "timestamp": "C:\\AI_Orchestration",
+    "prompt_hash": "2f1a73eb60f8917f",
+    "threat_level": "SAFE",
+    "confidence": 0.1,
+    "threats_detected": 0,
+    "context": {}
+  },
+  {
+    "timestamp": "C:\\AI_Orchestration",
+    "prompt_hash": "5957fde73dd44c85",
+    "threat_level": "SAFE",
+    "confidence": 0.1,
+    "threats_detected": 0,
+    "context": {}
+  },
+  {
+    "timestamp": "C:\\AI_Orchestration",
+    "prompt_hash": "131e49a9c2293d72",
+    "threat_level": "CRITICAL",
+    "confidence": 0.2,
+    "threats_detected": 1,
+    "context": {}
+  }
+]

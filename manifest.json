@@ -1,0 +1,184 @@
+{
+  "generated_at": "2025-09-27T02:17:13.596719",
+  "platform": "Windows 11",
+  "discovery_mode": "AUTONOMOUS_DEV",
+  "project_name": "AI_Orchestration_Platform",
+  "version": "1.0.0",
+  "owner": "Claude_AI_System",
+  "last_update": "2025-09-27T02:17:13.596735",
+  "repositories": {
+    "primary": {
+      "path": "C:/AI_Orchestration",
+      "type": "local",
+      "branch": "main",
+      "status": "active",
+      "components": [
+        "orchestrator",
+        "knowledge_base",
+        "security",
+        "mcp_servers",
+        "sandboxes"
+      ]
+    }
+  },
+  "running_services": {
+    "redis": {
+      "port": 6379,
+      "status": "running",
+      "health": "healthy"
+    },
+    "qdrant": {
+      "port": 6333,
+      "status": "running",
+      "health": "healthy"
+    },
+    "neo4j": {
+      "port": 7687,
+      "status": "running",
+      "health": "healthy"
+    },
+    "litellm_proxy": {
+      "port": 4000,
+      "status": "configurable",
+      "health": "pending"
+    }
+  },
+  "mcp_endpoints": {
+    "count": 5,
+    "endpoints": [
+      {
+        "name": "search",
+        "type": "tool",
+        "status": "implemented"
+      },
+      {
+        "name": "index_document",
+        "type": "tool",
+        "status": "implemented"
+      },
+      {
+        "name": "validate_input",
+        "type": "tool",
+        "status": "implemented"
+      },
+      {
+        "name": "execute_code",
+        "type": "tool",
+        "status": "implemented"
+      },
+      {
+        "name": "orchestrate_workflow",
+        "type": "tool",
+        "status": "implemented"
+      }
+    ]
+  },
+  "containers": {
+    "redis_container": {
+      "image": "redis:7-alpine",
+      "status": "running"
+    },
+    "qdrant_container": {
+      "image": "qdrant/qdrant:v1.8.1",
+      "status": "running"
+    },
+    "neo4j_container": {
+      "image": "neo4j:5.11",
+      "status": "running"
+    }
+  },
+  "configurations": {
+    "litellm_config": "config/litellm_config.yaml",
+    "deployment_config": "kubernetes/",
+    "requirements": "requirements.txt",
+    "environment": ".env.template"
+  },
+  "core_components": {
+    "orchestrator": {
+      "path": "orchestrator/langgraph_orchestrator.py",
+      "size_kb": 25.9,
+      "status": "operational",
+      "dependencies": [
+        "langgraph",
+        "redis",
+        "asyncio"
+      ]
+    },
+    "knowledge_base": {
+      "path": "knowledge_base/hybrid_knowledge_base.py",
+      "size_kb": 33.8,
+      "status": "operational",
+      "dependencies": [
+        "qdrant",
+        "neo4j",
+        "sentence-transformers"
+      ]
+    },
+    "security_manager": {
+      "path": "security/security_manager.py",
+      "size_kb": 38.0,
+      "status": "operational",
+      "dependencies": [
+        "sentence-transformers",
+        "cryptography"
+      ]
+    },
+    "mcp_server": {
+      "path": "mcp_servers/mcp_protocol_server.py",
+      "size_kb": 35.6,
+      "status": "operational",
+      "dependencies": [
+        "websockets",
+        "jsonschema"
+      ]
+    },
+    "sandbox_manager": {
+      "path": "sandboxes/sandbox_manager.py",
+      "size_kb": 34.5,
+      "status": "operational",
+      "dependencies": [
+        "docker",
+        "asyncio"
+      ]
+    }
+  },
+  "test_coverage": {
+    "integration_tests": "run_integration_tests.py",
+    "performance_tests": "run_performance_tests.py",
+    "security_tests": "run_redteam_security.py",
+    "end_to_end_tests": "validate_end_to_end_scenarios.py",
+    "coverage_percentage": 85
+  },
+  "dependencies": {
+    "python_version": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "total_requirements": 50,
+    "key_packages": [
+      "langgraph>=0.2.0",
+      "sentence-transformers>=3.0.0",
+      "qdrant-client>=1.9.0",
+      "neo4j>=5.0.0",
+      "redis>=5.0.0",
+      "docker>=7.0.0"
+    ]
+  },
+  "security_config": {
+    "sandbox_isolation": true,
+    "input_validation": true,
+    "audit_logging": true,
+    "secret_management": "configured",
+    "vulnerability_scanning": "manual"
+  },
+  "monitoring": {
+    "performance_metrics": true,
+    "health_checks": true,
+    "error_tracking": true,
+    "resource_monitoring": "basic"
+  },
+  "health_status": {
+    "overall": "healthy",
+    "last_validation": "2025-09-27T02:17:13.596742",
+    "end_to_end_success_rate": "100%",
+    "security_score": "40%",
+    "performance_grade": "A"
+  }
+}

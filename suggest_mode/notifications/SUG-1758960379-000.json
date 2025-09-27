@@ -1,0 +1,9 @@
+{
+  "suggestion_id": "SUG-1758960379-000",
+  "title": "Improve prompt injection defense accuracy",
+  "risk_level": "LOW",
+  "files_affected": 2,
+  "created_at": "2025-09-27T03:06:19.851542",
+  "review_deadline": "2025-10-04T03:06:19.851570",
+  "dashboard_url": "http://localhost:8501/review/SUG-1758960379-000"
+}

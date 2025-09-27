@@ -1,0 +1,15 @@
+# Minimal LiteLLM Configuration for Testing
+model_list:
+  - model_name: gpt-3.5-turbo
+    litellm_params:
+      model: gpt-3.5-turbo
+      api_key: sk-test-key-placeholder
+
+router_settings:
+  routing_strategy: usage-based-routing-v2
+  model_group_alias:
+    gpt-3.5-turbo: gpt-3.5-turbo
+
+general_settings:
+  master_key: sk-1234
+  database_url: null

@@ -1,0 +1,139 @@
+classDiagram
+    class integrations_unified_integration_ServiceHealth {
+        %% Health status of integrated service
+    }
+    class integrations_unified_integration_UnifiedIntegrationHub {
+        %% Central integration hub for all AI services and agents
+        +__init__()
+        +_initialize_services()
+        +_init_ollama()
+        +_init_litellm()
+        +_init_mcp_servers()
+        +_init_vscode_integration()
+        +_init_github_integration()
+        +_check_ollama_health()
+        +_monitoring_loop()
+        +_update_system_metrics()
+    }
+    class monitoring_dashboard_MetricRecord {
+        %% Represents a single metric observation used for historical export.
+    }
+    class scripts_initialize_system_ServiceDefinition {
+        %% Encapsulates service configuration and dependency metadata. Attributes: name:...
+    }
+    class scripts_initialize_system_SystemInitializer {
+        %% Orchestrates the comprehensive initialization sequence for the multi-agent...
+        +__init__()
+        +_load_service_definitions()
+        +validate_environment()
+        +initialize_service()
+        +_wait_for_health()
+        +_check_health()
+        +initialize_system()
+        +_verify_system_state()
+        +_generate_initialization_report()
+        +shutdown_system()
+    }
+    class sdk_python_orchestration_client_AIOrchestrationError {
+        %% Base exception for SDK-specific failures.
+    }
+    RuntimeError <|-- sdk_python_orchestration_client_AIOrchestrationError
+    class sdk_python_orchestration_client_AuthenticationError {
+        %% Raised when authentication details are missing or rejected.
+    }
+    AIOrchestrationError <|-- sdk_python_orchestration_client_AuthenticationError
+    class sdk_python_orchestration_client_RequestError {
+        %% Raised when an HTTP request fails after exhausting retries.
+    }
+    AIOrchestrationError <|-- sdk_python_orchestration_client_RequestError
+    class sdk_python_orchestration_client_StreamingError {
+        %% Raised when a streaming operation encounters transport failures.
+    }
+    AIOrchestrationError <|-- sdk_python_orchestration_client_StreamingError
+    class sdk_python_orchestration_client_TaskComplexity {
+        %% Enumerates supported complexity levels for task execution.
+    }
+    str <|-- sdk_python_orchestration_client_TaskComplexity
+    Enum <|-- sdk_python_orchestration_client_TaskComplexity
+    class sdk_python_orchestration_client_TaskStatus {
+        %% Represents lifecycle states for orchestration tasks.
+    }
+    str <|-- sdk_python_orchestration_client_TaskStatus
+    Enum <|-- sdk_python_orchestration_client_TaskStatus
+    class sdk_python_orchestration_client_SearchMethod {
+        %% Enumerates retrieval techniques supported by the knowledge search API.
+    }
+    str <|-- sdk_python_orchestration_client_SearchMethod
+    Enum <|-- sdk_python_orchestration_client_SearchMethod
+    class sdk_python_orchestration_client__APIModel {
+        %% Base Pydantic model enabling shared configuration for SDK schemas.
+    }
+    BaseModel <|-- sdk_python_orchestration_client__APIModel
+    class sdk_python_orchestration_client_TaskRequest {
+        %% Describes the payload required to execute an orchestration task.
+    }
+    _APIModel <|-- sdk_python_orchestration_client_TaskRequest
+    class sdk_python_orchestration_client_TaskResult {
+        %% Represents the final state and outputs of an executed task.
+    }
+    _APIModel <|-- sdk_python_orchestration_client_TaskResult
+    class sdk_python_orchestration_client_SearchRequest {
+        %% Payload describing a knowledge base search operation.
+    }
+    _APIModel <|-- sdk_python_orchestration_client_SearchRequest
+    class sdk_python_orchestration_client_SearchResult {
+        %% Structured representation of a single knowledge base hit.
+    }
+    _APIModel <|-- sdk_python_orchestration_client_SearchResult
+    class sdk_python_orchestration_client_SandboxRequest {
+        %% Payload describing a sandbox code execution request.
+    }
+    _APIModel <|-- sdk_python_orchestration_client_SandboxRequest
+    class sdk_python_orchestration_client_SandboxResult {
+        %% Summarizes the output of a sandboxed code execution.
+    }
+    _APIModel <|-- sdk_python_orchestration_client_SandboxResult
+    class sdk_python_orchestration_client_SystemMetrics {
+        %% Aggregated platform metrics intended for monitoring and dashboards.
+    }
+    _APIModel <|-- sdk_python_orchestration_client_SystemMetrics
+    class sdk_python_orchestration_client_RetryConfig {
+        %% Configures exponential backoff retry semantics for client operations.
+        +compute_delay()
+    }
+    _APIModel <|-- sdk_python_orchestration_client_RetryConfig
+    class sdk_python_orchestration_client__BaseClient {
+        %% Implements concerns shared across sync and async client variants.
+        +__init__()
+        +_headers()
+        +_log_attempt()
+        +_log_failure()
+    }
+    class sdk_python_orchestration_client_AsyncOrchestrationClient {
+        %% Asyncio-native client for orchestrating AI workloads via the REST API.
+        +__init__()
+        +__aenter__()
+        +__aexit__()
+        +aclose()
+        +execute_task()
+        +search_knowledge()
+        +execute_sandbox()
+        +get_metrics()
+        +stream_logs()
+        +_request_json_async()
+    }
+    _BaseClient <|-- sdk_python_orchestration_client_AsyncOrchestrationClient
+    class sdk_python_orchestration_client_OrchestrationClient {
+        %% Synchronous counterpart of the orchestration client for blocking workflows.
+        +__init__()
+        +__enter__()
+        +__exit__()
+        +close()
+        +execute_task()
+        +search_knowledge()
+        +execute_sandbox()
+        +get_metrics()
+        +_request_json_sync()
+        +_request_with_retries_sync()
+    }
+    _BaseClient <|-- sdk_python_orchestration_client_OrchestrationClient

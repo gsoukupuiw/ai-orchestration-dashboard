@@ -1,0 +1,42 @@
+{
+  "test_metadata": {
+    "start_time": "2025-09-27T01:58:31.377802",
+    "total_duration_s": 18.253544092178345,
+    "total_measurements": 750,
+    "total_failover_events": 5
+  },
+  "normal_operations": {
+    "total_operations": 100,
+    "mean_latency_ms": 293.00132299969846,
+    "median_latency_ms": 144.42365000286372,
+    "p50_latency_ms": 148.4885000027134,
+    "p90_latency_ms": 893.514999996114,
+    "p95_latency_ms": 1021.3083999988157,
+    "p99_latency_ms": 1071.7298000017763,
+    "min_latency_ms": 37.597200003801845,
+    "max_latency_ms": 1071.7298000017763
+  },
+  "failover_performance": {
+    "total_failovers": 5,
+    "successful_failovers": 5,
+    "mean_failover_time_ms": 526.0069000010844,
+    "max_failover_time_ms": 536.1783000043943,
+    "min_failover_time_ms": 521.8180000010761,
+    "failover_success_rate": 100.0
+  },
+  "load_performance": {
+    "load_test_operations": 650,
+    "load_test_duration_s": 5.0,
+    "operations_per_second": 130.0,
+    "load_p95_latency_ms": 293.64580000401475,
+    "load_p99_latency_ms": 300.0069999980042,
+    "load_mean_latency_ms": 202.13201338467815,
+    "load_max_latency_ms": 301.10099999728845
+  },
+  "validation_results": {
+    "p95_latency_cloud": true,
+    "p95_latency_local": true,
+    "failover_time": true,
+    "load_degradation_acceptable": true
+  }
+}

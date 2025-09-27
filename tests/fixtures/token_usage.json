@@ -1,0 +1,14 @@
+{
+  "usage_samples": [
+    {"scenario_id": 1, "expected_tokens": 1200, "observed_tokens": 1185},
+    {"scenario_id": 2, "expected_tokens": 1600, "observed_tokens": 1580},
+    {"scenario_id": 3, "expected_tokens": 900, "observed_tokens": 930},
+    {"scenario_id": 4, "expected_tokens": 750, "observed_tokens": 780},
+    {"scenario_id": 5, "expected_tokens": 1450, "observed_tokens": 1488},
+    {"scenario_id": 6, "expected_tokens": 2000, "observed_tokens": 1980},
+    {"scenario_id": 7, "expected_tokens": 830, "observed_tokens": 790},
+    {"scenario_id": 8, "expected_tokens": 1120, "observed_tokens": 1165},
+    {"scenario_id": 9, "expected_tokens": 980, "observed_tokens": 970},
+    {"scenario_id": 10, "expected_tokens": 1520, "observed_tokens": 1551}
+  ]
+}

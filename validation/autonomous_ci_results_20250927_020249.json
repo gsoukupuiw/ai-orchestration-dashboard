@@ -1,0 +1,627 @@
+{
+  "test_metadata": {
+    "timestamp": "2025-09-27T02:02:49.632544",
+    "num_issues": 50,
+    "batch_size": 5
+  },
+  "statistics": {
+    "total_issues": 50,
+    "successful_prs": 35,
+    "success_rate": 70.0,
+    "compilation_rate": 84.0,
+    "test_pass_rate": 70.0,
+    "quality_pass_rate": 80.0,
+    "security_pass_rate": 78.0,
+    "avg_execution_time_seconds": 0.011387672424316406,
+    "total_execution_time_seconds": 0.5693836212158203
+  },
+  "validation_results": {
+    "target_success_rate": 50.0,
+    "achieved_success_rate": 70.0,
+    "validation_passed": true
+  },
+  "detailed_results": [
+    {
+      "pr_id": "pr_issue_001",
+      "issue_id": "issue_001",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.017710208892822266,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_002",
+      "issue_id": "issue_002",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.013747215270996094,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_003",
+      "issue_id": "issue_003",
+      "compilation_success": false,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": false,
+      "execution_time_seconds": 0.01783132553100586,
+      "error_messages": [
+        "Dependency resolution failed"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_004",
+      "issue_id": "issue_004",
+      "compilation_success": true,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": false,
+      "execution_time_seconds": 0.015427112579345703,
+      "error_messages": [
+        "Test failures in tests/test_issue_004.py"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_005",
+      "issue_id": "issue_005",
+      "compilation_success": false,
+      "tests_passing": false,
+      "quality_checks_passing": false,
+      "security_checks_passing": false,
+      "overall_success": false,
+      "execution_time_seconds": 0.001421213150024414,
+      "error_messages": [
+        "AI code generation failed"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_006",
+      "issue_id": "issue_006",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.015355348587036133,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_007",
+      "issue_id": "issue_007",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.008947610855102539,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_008",
+      "issue_id": "issue_008",
+      "compilation_success": false,
+      "tests_passing": false,
+      "quality_checks_passing": false,
+      "security_checks_passing": false,
+      "overall_success": false,
+      "execution_time_seconds": 0.0022907257080078125,
+      "error_messages": [
+        "AI code generation failed"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_009",
+      "issue_id": "issue_009",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.012982368469238281,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_010",
+      "issue_id": "issue_010",
+      "compilation_success": false,
+      "tests_passing": false,
+      "quality_checks_passing": false,
+      "security_checks_passing": false,
+      "overall_success": false,
+      "execution_time_seconds": 0.001416921615600586,
+      "error_messages": [
+        "AI code generation failed"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_011",
+      "issue_id": "issue_011",
+      "compilation_success": true,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": false,
+      "execution_time_seconds": 0.014081001281738281,
+      "error_messages": [
+        "Test failures in tests/test_issue_011.py"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_012",
+      "issue_id": "issue_012",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.007970809936523438,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_013",
+      "issue_id": "issue_013",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.014656305313110352,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_014",
+      "issue_id": "issue_014",
+      "compilation_success": true,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": false,
+      "execution_time_seconds": 0.006247520446777344,
+      "error_messages": [
+        "Test failures in tests/test_core.py"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_015",
+      "issue_id": "issue_015",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.008468389511108398,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_016",
+      "issue_id": "issue_016",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.008775949478149414,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_017",
+      "issue_id": "issue_017",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.015751123428344727,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_018",
+      "issue_id": "issue_018",
+      "compilation_success": false,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": false,
+      "execution_time_seconds": 0.010061264038085938,
+      "error_messages": [
+        "Dependency resolution failed"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_019",
+      "issue_id": "issue_019",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.015327930450439453,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_020",
+      "issue_id": "issue_020",
+      "compilation_success": false,
+      "tests_passing": false,
+      "quality_checks_passing": false,
+      "security_checks_passing": false,
+      "overall_success": false,
+      "execution_time_seconds": 0.001895904541015625,
+      "error_messages": [
+        "AI code generation failed"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_021",
+      "issue_id": "issue_021",
+      "compilation_success": true,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": false,
+      "execution_time_seconds": 0.014535903930664062,
+      "error_messages": [
+        "Test failures in tests/test_issue_021.py"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_022",
+      "issue_id": "issue_022",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.01593184471130371,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_023",
+      "issue_id": "issue_023",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.007910490036010742,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_024",
+      "issue_id": "issue_024",
+      "compilation_success": true,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": false,
+      "overall_success": false,
+      "execution_time_seconds": 0.014855146408081055,
+      "error_messages": [
+        "Test failures in tests/test_issue_024.py",
+        "src/issue_024_feature.py: Potential SQL injection vulnerability"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_025",
+      "issue_id": "issue_025",
+      "compilation_success": true,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": false,
+      "execution_time_seconds": 0.015441656112670898,
+      "error_messages": [
+        "Test failures in tests/test_issue_025.py"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_026",
+      "issue_id": "issue_026",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.018116235733032227,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_027",
+      "issue_id": "issue_027",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": false,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.008459091186523438,
+      "error_messages": [
+        "src/main.py: Too many arguments in function"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_028",
+      "issue_id": "issue_028",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.013397216796875,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_029",
+      "issue_id": "issue_029",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": false,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.00790262222290039,
+      "error_messages": [
+        "src/config.py: Missing docstring"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_030",
+      "issue_id": "issue_030",
+      "compilation_success": false,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": false,
+      "execution_time_seconds": 0.013303041458129883,
+      "error_messages": [
+        "Dependency resolution failed"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_031",
+      "issue_id": "issue_031",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.014149904251098633,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_032",
+      "issue_id": "issue_032",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.007380247116088867,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_033",
+      "issue_id": "issue_033",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": false,
+      "overall_success": true,
+      "execution_time_seconds": 0.013061285018920898,
+      "error_messages": [
+        "tests/test_main.py: Insecure random number generation"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_034",
+      "issue_id": "issue_034",
+      "compilation_success": true,
+      "tests_passing": false,
+      "quality_checks_passing": false,
+      "security_checks_passing": false,
+      "overall_success": false,
+      "execution_time_seconds": 0.012794256210327148,
+      "error_messages": [
+        "Test failures in tests/test_issue_034.py",
+        "src/issue_034_feature.py: Line too long (>88 characters)",
+        "tests/test_issue_034.py: Insecure random number generation"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_035",
+      "issue_id": "issue_035",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": false,
+      "overall_success": true,
+      "execution_time_seconds": 0.01107645034790039,
+      "error_messages": [
+        "src/legacy.py: Potential SQL injection vulnerability"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_036",
+      "issue_id": "issue_036",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.007172584533691406,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_037",
+      "issue_id": "issue_037",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.0076923370361328125,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_038",
+      "issue_id": "issue_038",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.012924909591674805,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_039",
+      "issue_id": "issue_039",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.011972427368164062,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_040",
+      "issue_id": "issue_040",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": false,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.012609004974365234,
+      "error_messages": [
+        "src/api.py: Line too long (>88 characters)"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_041",
+      "issue_id": "issue_041",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.007604837417602539,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_042",
+      "issue_id": "issue_042",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.012933969497680664,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_043",
+      "issue_id": "issue_043",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": false,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.011343240737915039,
+      "error_messages": [
+        "src/config.py: Missing docstring"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_044",
+      "issue_id": "issue_044",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.01618480682373047,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_045",
+      "issue_id": "issue_045",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.01478886604309082,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_046",
+      "issue_id": "issue_046",
+      "compilation_success": false,
+      "tests_passing": false,
+      "quality_checks_passing": true,
+      "security_checks_passing": false,
+      "overall_success": false,
+      "execution_time_seconds": 0.013345479965209961,
+      "error_messages": [
+        "Dependency resolution failed",
+        "src/main.py: Potential SQL injection vulnerability"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_047",
+      "issue_id": "issue_047",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.013643264770507812,
+      "error_messages": []
+    },
+    {
+      "pr_id": "pr_issue_048",
+      "issue_id": "issue_048",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": false,
+      "overall_success": true,
+      "execution_time_seconds": 0.011498212814331055,
+      "error_messages": [
+        "src/issue_048_feature.py: Potential XSS vulnerability"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_049",
+      "issue_id": "issue_049",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": false,
+      "security_checks_passing": true,
+      "overall_success": true,
+      "execution_time_seconds": 0.007405281066894531,
+      "error_messages": [
+        "src/main.py: Missing docstring"
+      ]
+    },
+    {
+      "pr_id": "pr_issue_050",
+      "issue_id": "issue_050",
+      "compilation_success": true,
+      "tests_passing": true,
+      "quality_checks_passing": true,
+      "security_checks_passing": false,
+      "overall_success": true,
+      "execution_time_seconds": 0.009582757949829102,
+      "error_messages": [
+        "src/legacy.py: Hard-coded secret detected"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+# Kubernetes Deployment Specification for Multi-Agent AI Orchestration System
+# ============================================================================
+#
+# Purpose: This manifest defines a comprehensive Kubernetes deployment configuration
+#          that orchestrates the containerized execution of the multi-agent AI system
+#          within a distributed cluster environment. The specification implements
+#          production-grade patterns including stateful service management, horizontal
+#          scaling policies, and inter-service communication protocols.
+#
+# Architectural Considerations:
+#   - Service decomposition follows microservices principles with discrete deployments
+#   - Persistent volume claims ensure data durability across pod lifecycle events
+#   - Network policies enforce zero-trust security boundaries between components
+#   - Resource quotas prevent unbounded resource consumption
+#   - Liveness and readiness probes ensure operational health monitoring
+#
+# Deployment Topology:
+#   - Namespace isolation for multi-tenancy support
+#   - StatefulSets for ordered pod initialization and stable network identities
+#   - ConfigMaps for externalized configuration management
+#   - Secrets for sensitive credential storage
+#
+# Version: 1.0.0
+# Last Modified: September 26, 2025
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-orchestration
+  annotations:
+    description: "Multi-agent AI orchestration system namespace"
+  labels:
+    environment: production
+    system: ai-orchestration
+    version: "1.0.0"
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orchestration-config
+  namespace: ai-orchestration
+data:
+  litellm_config.yaml: |
+    model_list:
+      - model_name: "ollama/llama3.2"
+        litellm_params:
+          model: "ollama/llama3.2"
+          api_base: "http://ollama-service:11434"
+          tags: ["local", "fast", "simple-tasks"]
+      - model_name: "gpt-4-turbo"
+        litellm_params:
+          model: "gpt-4-turbo-preview"
+          api_key: "${OPENAI_API_KEY}"
+          tags: ["premium", "complex", "reasoning"]
+    router_settings:
+      routing_strategy: "cost-optimized-tiered"
+      retry_policy:
+        max_retries: 3
+        backoff_factor: 2
+    general_settings:
+      enable_cost_tracking: true
+      cost_budget_daily: 50.00
+      enable_metrics: true
+      metrics_port: 9090
+  
+  system_config.yaml: |
+    orchestration:
+      max_concurrent_tasks: 10
+      default_timeout_seconds: 60
+      checkpoint_interval_seconds: 300
+    knowledge_base:
+      vector_dimension: 384
+      chunk_size: 512
+      chunk_overlap: 128
+      cache_ttl_seconds: 3600
+    security:
+      sandbox_timeout_seconds: 30
+      max_sandbox_memory_mb: 512
+      enable_audit_logging: true
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: orchestration-secrets
+  namespace: ai-orchestration
+type: Opaque
+stringData:
+  OPENAI_API_KEY: "${OPENAI_API_KEY}"
+  ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY}"
+  LITELLM_MASTER_KEY: "${LITELLM_MASTER_KEY}"
+  DATABASE_URL: "postgresql://orchestrator:${DB_PASSWORD}@postgres-service:5432/orchestration"
+  REDIS_URL: "redis://:${REDIS_PASSWORD}@redis-service:6379/0"
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: orchestration-data-pvc
+  namespace: ai-orchestration
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 50Gi
+  storageClassName: fast-ssd
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: knowledge-base-pvc
+  namespace: ai-orchestration
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Gi
+  storageClassName: fast-ssd
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: integration-hub
+  namespace: ai-orchestration
+  labels:
+    app: integration-hub
+    component: core
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: integration-hub
+  template:
+    metadata:
+      labels:
+        app: integration-hub
+        component: core
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9091"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: orchestration-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: integration-hub
+        image: ai-orchestration:1.0.0
+        imagePullPolicy: IfNotPresent
+        command: ["python"]
+        args: ["integrations/unified_integration.py"]
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        - containerPort: 9091
+          name: metrics
+          protocol: TCP
+        env:
+        - name: LOG_LEVEL
+          value: "INFO"
+        - name: SERVICE_NAME
+          value: "integration-hub"
+        envFrom:
+        - secretRef:
+            name: orchestration-secrets
+        - configMapRef:
+            name: orchestration-config
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "4Gi"
+            cpu: "2000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: data-volume
+          mountPath: /app/data
+        - name: config-volume
+          mountPath: /app/config
+      volumes:
+      - name: data-volume
+        persistentVolumeClaim:
+          claimName: orchestration-data-pvc
+      - name: config-volume
+        configMap:
+          name: orchestration-config
+
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mcp-server
+  namespace: ai-orchestration
+spec:
+  serviceName: mcp-service
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mcp-server
+  template:
+    metadata:
+      labels:
+        app: mcp-server
+        component: core
+    spec:
+      serviceAccountName: orchestration-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+      - name: mcp-server
+        image: ai-orchestration:1.0.0
+        command: ["node"]
+        args: ["mcp_servers/orchestration_server.js"]
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: PORT
+          value: "3000"
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 15
+          periodSeconds: 10
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: litellm-proxy
+  namespace: ai-orchestration
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: litellm-proxy
+  template:
+    metadata:
+      labels:
+        app: litellm-proxy
+        component: gateway
+    spec:
+      serviceAccountName: orchestration-sa
+      containers:
+      - name: litellm
+        image: ghcr.io/berriai/litellm:main-stable
+        command: ["litellm"]
+        args:
+        - "--config"
+        - "/app/config/litellm_config.yaml"
+        - "--port"
+        - "8000"
+        - "--num_workers"
+        - "4"
+        ports:
+        - containerPort: 8000
+          name: http
+        - containerPort: 9090
+          name: metrics
+        env:
+        - name: LITELLM_MODE
+          value: "PRODUCTION"
+        envFrom:
+        - secretRef:
+            name: orchestration-secrets
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        volumeMounts:
+        - name: config-volume
+          mountPath: /app/config
+      volumes:
+      - name: config-volume
+        configMap:
+          name: orchestration-config
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: integration-hub-service
+  namespace: ai-orchestration
+  labels:
+    app: integration-hub
+spec:
+  type: ClusterIP
+  selector:
+    app: integration-hub
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  - port: 9091
+    targetPort: 9091
+    protocol: TCP
+    name: metrics
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-service
+  namespace: ai-orchestration
+  labels:
+    app: mcp-server
+spec:
+  type: ClusterIP
+  clusterIP: None  # Headless service for StatefulSet
+  selector:
+    app: mcp-server
+  ports:
+  - port: 3000
+    targetPort: 3000
+    protocol: TCP
+    name: http
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: litellm-service
+  namespace: ai-orchestration
+spec:
+  type: ClusterIP
+  selector:
+    app: litellm-proxy
+  ports:
+  - port: 8000
+    targetPort: 8000
+    protocol: TCP
+    name: http
+  - port: 9090
+    targetPort: 9090
+    protocol: TCP
+    name: metrics
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orchestration-ingress
+  namespace: ai-orchestration
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
+spec:
+  tls:
+  - hosts:
+    - ai-orchestration.example.com
+    secretName: orchestration-tls
+  rules:
+  - host: ai-orchestration.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: integration-hub-service
+            port:
+              number: 8080
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: integration-hub-hpa
+  namespace: ai-orchestration
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: integration-hub
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 50
+        periodSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Percent
+        value: 100
+        periodSeconds: 30
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: orchestration-sa
+  namespace: ai-orchestration
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: orchestration-role
+  namespace: ai-orchestration
+rules:
+- apiGroups: [""]
+  resources: ["pods", "services", "configmaps", "secrets"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["apps"]
+  resources: ["deployments", "statefulsets"]
+  verbs: ["get", "list", "watch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: orchestration-rolebinding
+  namespace: ai-orchestration
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: orchestration-role
+subjects:
+- kind: ServiceAccount
+  name: orchestration-sa
+  namespace: ai-orchestration
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: integration-hub-pdb
+  namespace: ai-orchestration
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: integration-hub
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: orchestration-network-policy
+  namespace: ai-orchestration
+spec:
+  podSelector:
+    matchLabels:
+      component: core
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ai-orchestration
+    - podSelector:
+        matchLabels:
+          component: gateway
+    ports:
+    - protocol: TCP
+      port: 8080
+    - protocol: TCP
+      port: 3000
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: ai-orchestration
+    ports:
+    - protocol: TCP
+      port: 5432  # PostgreSQL
+    - protocol: TCP
+      port: 6379  # Redis
+  - to:
+    - namespaceSelector: {}
+    ports:
+    - protocol: TCP
+      port: 443  # HTTPS for external APIs
+    - protocol: TCP
+      port: 11434  # Ollama

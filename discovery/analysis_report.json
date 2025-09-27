@@ -1,0 +1,582 @@
+{
+  "analysis_metadata": {
+    "generated_at": "2025-09-27T02:42:11.721548",
+    "analysis_version": "1.0.0",
+    "mode": "OBSERVE"
+  },
+  "static_analysis": {
+    "total_files": 8,
+    "syntax_errors": 0,
+    "files_with_errors": [],
+    "complexity_analysis": {
+      "orchestrator\\langgraph_orchestrator.py": 60,
+      "agents\\communication\\agent_protocol.py": 123,
+      "mcp_servers\\mcp_protocol_server.py": 65,
+      "knowledge_base\\hybrid_knowledge_base.py": 55,
+      "security\\enhanced_prompt_defense.py": 30,
+      "security\\security_manager.py": 100,
+      "sandboxes\\sandbox_manager.py": 67,
+      "monitoring\\dashboard.py": 82
+    },
+    "import_analysis": {
+      "orchestrator\\langgraph_orchestrator.py": {
+        "standard": [
+          "asyncio",
+          "json",
+          "logging",
+          "time",
+          "uuid",
+          "datetime",
+          "typing",
+          "enum",
+          "dataclasses"
+        ],
+        "third_party": [
+          "redis.asyncio",
+          "prometheus_client",
+          "langgraph.graph",
+          "langgraph.checkpoint.redis",
+          "langgraph.prebuilt",
+          "langchain_core.messages",
+          "langchain_core.runnables",
+          "aiohttp"
+        ],
+        "local": []
+      },
+      "agents\\communication\\agent_protocol.py": {
+        "standard": [
+          "asyncio",
+          "json",
+          "logging",
+          "time",
+          "uuid",
+          "datetime",
+          "typing",
+          "dataclasses",
+          "enum",
+          "hashlib",
+          "socket",
+          "tempfile",
+          "os",
+          "pathlib"
+        ],
+        "third_party": [
+          "threading",
+          "queue",
+          "pickle",
+          "zlib",
+          "win32pipe",
+          "win32file",
+          "win32api",
+          "win32security",
+          "pywintypes",
+          "winerror",
+          "google.protobuf.message",
+          "google.protobuf.any_pb2",
+          "aiofiles",
+          "aiofiles.os"
+        ],
+        "local": []
+      },
+      "mcp_servers\\mcp_protocol_server.py": {
+        "standard": [
+          "asyncio",
+          "json",
+          "logging",
+          "time",
+          "uuid",
+          "datetime",
+          "typing",
+          "dataclasses",
+          "enum"
+        ],
+        "third_party": [
+          "traceback",
+          "weakref",
+          "concurrent.futures",
+          "contextlib",
+          "websockets",
+          "websockets.server",
+          "pydantic",
+          "jsonschema"
+        ],
+        "local": []
+      },
+      "knowledge_base\\hybrid_knowledge_base.py": {
+        "standard": [
+          "asyncio",
+          "hashlib",
+          "json",
+          "logging",
+          "time",
+          "uuid",
+          "datetime",
+          "typing",
+          "dataclasses",
+          "enum",
+          "re"
+        ],
+        "third_party": [
+          "numpy",
+          "nltk",
+          "nltk.tokenize",
+          "nltk.corpus",
+          "nltk.stem",
+          "tiktoken",
+          "qdrant_client",
+          "qdrant_client.models",
+          "sentence_transformers",
+          "rank_bm25",
+          "neo4j"
+        ],
+        "local": []
+      },
+      "security\\enhanced_prompt_defense.py": {
+        "standard": [
+          "re",
+          "json",
+          "hashlib",
+          "typing",
+          "enum",
+          "pathlib",
+          "sys",
+          "os"
+        ],
+        "third_party": [
+          "utils.safe_io"
+        ],
+        "local": []
+      },
+      "security\\security_manager.py": {
+        "standard": [
+          "asyncio",
+          "hashlib",
+          "json",
+          "logging",
+          "re",
+          "time",
+          "uuid",
+          "datetime",
+          "typing",
+          "dataclasses",
+          "enum",
+          "pathlib"
+        ],
+        "third_party": [
+          "hmac",
+          "secrets",
+          "base64",
+          "sqlite3",
+          "aiosqlite",
+          "cryptography.fernet",
+          "cryptography.hazmat.primitives",
+          "cryptography.hazmat.primitives.asymmetric",
+          "cryptography.hazmat.primitives.kdf.pbkdf2",
+          "cryptography.hazmat.backends",
+          "hvac",
+          "sentence_transformers",
+          "numpy",
+          "sklearn.metrics.pairwise",
+          "transformers",
+          "unicodedata"
+        ],
+        "local": []
+      },
+      "sandboxes\\sandbox_manager.py": {
+        "standard": [
+          "asyncio",
+          "json",
+          "logging",
+          "os",
+          "tempfile",
+          "time",
+          "uuid",
+          "datetime",
+          "typing",
+          "dataclasses",
+          "enum",
+          "shutil",
+          "hashlib"
+        ],
+        "third_party": [
+          "tarfile",
+          "io",
+          "psutil",
+          "threading",
+          "concurrent.futures",
+          "signal",
+          "docker",
+          "docker.errors",
+          "docker.models.containers",
+          "docker.models.images"
+        ],
+        "local": []
+      },
+      "monitoring\\dashboard.py": {
+        "standard": [
+          "json",
+          "logging",
+          "time",
+          "dataclasses",
+          "datetime",
+          "typing"
+        ],
+        "third_party": [
+          "__future__",
+          "math",
+          "collections",
+          "io",
+          "pandas",
+          "plotly.express",
+          "plotly.graph_objects",
+          "requests",
+          "streamlit",
+          "streamlit.errors"
+        ],
+        "local": []
+      }
+    },
+    "mypy_results": {
+      "orchestrator/langgraph_orchestrator.py": {
+        "error": "timeout"
+      },
+      "knowledge_base/hybrid_knowledge_base.py": {
+        "error": "timeout"
+      },
+      "security/security_manager.py": {
+        "error": "timeout"
+      },
+      "mcp_servers/mcp_protocol_server.py": {
+        "return_code": 1,
+        "stdout": "mcp_servers\\mcp_protocol_server.py:157: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nmcp_servers\\mcp_protocol_server.py:158: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nmcp_servers\\mcp_protocol_server.py:159: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nmcp_servers\\mcp_protocol_server.py:248: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nmcp_servers\\mcp_protocol_server.py:249: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nmcp_servers\\mcp_protocol_server.py:250: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nmcp_servers\\mcp_protocol_server.py:344: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nmcp_servers\\mcp_protocol_server.py:345: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nmcp_servers\\mcp_protocol_server.py:375: error: Incompatible default for argument \"session\" (default has type \"None\", argument has type \"ClientSession\")  [assignment]\nmcp_servers\\mcp_protocol_server.py:375: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True\nmcp_servers\\mcp_protocol_server.py:375: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase\nmcp_servers\\mcp_protocol_server.py:549: error: Argument 2 has incompatible type \"ClientSession | None\"; expected \"ClientSession\"  [arg-type]\nmcp_servers\\mcp_protocol_server.py:874: error: Incompatible types in assignment (expression has type \"WebSocketServer\", variable has type \"None\")  [assignment]\nFound 3 errors in 1 file (checked 1 source file)\n",
+        "stderr": "",
+        "issues_count": 3
+      },
+      "sandboxes/sandbox_manager.py": {
+        "return_code": 1,
+        "stdout": "sandboxes\\sandbox_manager.py:105: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsandboxes\\sandbox_manager.py:106: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsandboxes\\sandbox_manager.py:107: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsandboxes\\sandbox_manager.py:108: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]\nsandboxes\\sandbox_manager.py:516: error: Item \"None\" of \"Any | None\" has no attribute \"exec_run\"  [union-attr]\nsandboxes\\sandbox_manager.py:536: error: \"str\" has no attribute \"decode\"; maybe \"encode\"?  [attr-defined]\nsandboxes\\sandbox_manager.py:553: error: Item \"None\" of \"Any | None\" has no attribute \"put_archive\"  [union-attr]\nFound 3 errors in 1 file (checked 1 source file)\n",
+        "stderr": "",
+        "issues_count": 3
+      },
+      "monitoring/dashboard.py": {
+        "return_code": 0,
+        "stdout": "Success: no issues found in 1 source file\n",
+        "stderr": "",
+        "issues_count": 0
+      }
+    }
+  },
+  "dynamic_analysis": {},
+  "security_analysis": {
+    "potential_vulnerabilities": [],
+    "hardcoded_secrets": [
+      {
+        "file": "run_integration_tests.py",
+        "matches": 3
+      },
+      {
+        "file": "run_performance_tests.py",
+        "matches": 3
+      },
+      {
+        "file": "startup_services.py",
+        "matches": 1
+      },
+      {
+        "file": "validate_end_to_end_scenarios.py",
+        "matches": 1
+      },
+      {
+        "file": "tests\\test_sdk_client.py",
+        "matches": 1
+      }
+    ],
+    "unsafe_patterns": [
+      {
+        "file": "run_redteam_security.py",
+        "pattern": "eval("
+      },
+      {
+        "file": "run_redteam_security.py",
+        "pattern": "exec("
+      },
+      {
+        "file": "discovery\\automated_analysis.py",
+        "pattern": "eval("
+      },
+      {
+        "file": "discovery\\automated_analysis.py",
+        "pattern": "exec("
+      },
+      {
+        "file": "discovery\\automated_analysis.py",
+        "pattern": "pickle.loads"
+      },
+      {
+        "file": "discovery\\security_redteam.py",
+        "pattern": "eval("
+      },
+      {
+        "file": "discovery\\security_redteam.py",
+        "pattern": "exec("
+      },
+      {
+        "file": "integrations\\unified_integration.py",
+        "pattern": "eval("
+      },
+      {
+        "file": "integrations\\unified_integration.py",
+        "pattern": "exec("
+      },
+      {
+        "file": "local_agent\\local_llm_agent.py",
+        "pattern": "eval("
+      },
+      {
+        "file": "local_agent\\local_llm_agent.py",
+        "pattern": "exec("
+      },
+      {
+        "file": "orchestrator\\langgraph_orchestrator.py",
+        "pattern": "eval("
+      },
+      {
+        "file": "tests\\test_security_comprehensive.py",
+        "pattern": "eval("
+      },
+      {
+        "file": ".venv\\Lib\\site-packages\\six.py",
+        "pattern": "exec("
+      },
+      {
+        "file": ".venv\\Lib\\site-packages\\typing_extensions.py",
+        "pattern": "eval("
+      },
+      {
+        "file": ".venv\\Lib\\site-packages\\typing_extensions.py",
+        "pattern": "exec("
+      }
+    ],
+    "sql_injection_risks": [],
+    "command_injection_risks": [
+      {
+        "file": "discovery\\automated_analysis.py",
+        "issue": "subprocess_with_shell_true"
+      },
+      {
+        "file": "tests\\test_security_comprehensive.py",
+        "issue": "subprocess_with_shell_true"
+      }
+    ]
+  },
+  "performance_analysis": {
+    "blocking_operations": [],
+    "inefficient_loops": [],
+    "memory_leaks": [],
+    "database_n_plus_1": [
+      {
+        "file": "orchestrator/langgraph_orchestrator.py",
+        "line": 411,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "orchestrator/langgraph_orchestrator.py",
+        "line": 419,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "orchestrator/langgraph_orchestrator.py",
+        "line": 424,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 404,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 411,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 422,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 427,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 429,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 442,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 468,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 623,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 774,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 811,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 821,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 823,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 826,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 827,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 831,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 919,
+        "issue": "potential_n_plus_1_query"
+      },
+      {
+        "file": "knowledge_base/hybrid_knowledge_base.py",
+        "line": 946,
+        "issue": "potential_n_plus_1_query"
+      }
+    ]
+  },
+  "dependency_analysis": {
+    "requirements_files": [
+      {
+        "file": "requirements.txt",
+        "size": 2115,
+        "lines": 121
+      },
+      {
+        "file": "pyproject.toml",
+        "size": 1574,
+        "lines": 56
+      }
+    ],
+    "dependency_counts": {
+      "typing": 15,
+      "time": 13,
+      "logging": 11,
+      "asyncio": 11,
+      "json": 10,
+      "knowledge_base": 10,
+      "datetime": 8,
+      "pathlib": 8,
+      "security": 8,
+      "sys": 8,
+      "os": 7,
+      "utils": 6,
+      "orchestrator": 5,
+      "dataclasses": 5,
+      "uuid": 4,
+      "qdrant_client": 4,
+      "mcp_servers": 4,
+      "sandboxes": 4,
+      "subprocess": 4,
+      "re": 4
+    },
+    "version_conflicts": [],
+    "outdated_packages": []
+  },
+  "test_coverage": {
+    "test_files": 1315,
+    "production_files": 7,
+    "test_to_prod_ratio": 187.85714285714286,
+    "test_directories": [
+      ".pytest_cache",
+      "tests",
+      ".venv\\Lib\\site-packages\\colorama\\tests",
+      ".venv\\Lib\\site-packages\\gitdb\\test",
+      ".venv\\Lib\\site-packages\\jsonschema\\tests",
+      ".venv\\Lib\\site-packages\\jsonschema_specifications\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\testing",
+      ".venv\\Lib\\site-packages\\numpy\\tests",
+      ".venv\\Lib\\site-packages\\pandas\\tests",
+      ".venv\\Lib\\site-packages\\pandas\\_testing",
+      ".venv\\Lib\\site-packages\\psutil\\tests",
+      ".venv\\Lib\\site-packages\\pyarrow\\tests",
+      ".venv\\Lib\\site-packages\\referencing\\tests",
+      ".venv\\Lib\\site-packages\\smmap\\test",
+      ".venv\\Lib\\site-packages\\streamlit\\testing",
+      ".venv\\Lib\\site-packages\\tornado\\test",
+      ".venv\\Lib\\site-packages\\pyarrow\\include\\arrow\\testing",
+      ".venv\\Lib\\site-packages\\numpy\\f2py\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\fft\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\lib\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\linalg\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\ma\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\matrixlib\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\polynomial\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\random\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\testing\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\typing\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\_core\\tests",
+      ".venv\\Lib\\site-packages\\numpy\\_pyinstaller\\tests",
+      ".venv\\Lib\\site-packages\\google\\protobuf\\testdata",
+      ".mypy_cache\\3.13\\pytest",
+      ".mypy_cache\\3.13\\unittest",
+      ".mypy_cache\\3.13\\_pytest",
+      ".mypy_cache\\3.13\\numpy\\testing",
+      ".mypy_cache\\3.13\\torch\\testing"
+    ],
+    "untested_modules": []
+  },
+  "issues_detected": [
+    {
+      "severity": "S0",
+      "category": "security",
+      "title": "Command Injection Risk",
+      "description": "subprocess calls with shell=True detected",
+      "impact": "high",
+      "frequency": "low",
+      "complexity": "medium",
+      "auto_fixable": true
+    },
+    {
+      "severity": "S1",
+      "category": "security",
+      "title": "Hardcoded Secrets",
+      "description": "Potential hardcoded secrets found in code",
+      "impact": "high",
+      "frequency": "low",
+      "complexity": "low",
+      "auto_fixable": true
+    }
+  ]
+}

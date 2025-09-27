@@ -1,0 +1,22 @@
+{
+  "timestamp": "2025-09-27T03:42:04.001239",
+  "total_containers": 3,
+  "deployed_successfully": 0,
+  "failed_deployments": 3,
+  "containers": {
+    "qdrant": {
+      "status": "error",
+      "error": "'str' object has no attribute 'get'"
+    },
+    "neo4j": {
+      "status": "error",
+      "error": "'str' object has no attribute 'get'"
+    },
+    "redis": {
+      "status": "error",
+      "error": "'str' object has no attribute 'get'"
+    }
+  },
+  "total_time_seconds": 37.349998235702515,
+  "overall_status": "PARTIAL_FAILURE"
+}

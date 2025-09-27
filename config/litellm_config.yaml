@@ -1,0 +1,535 @@
+# LiteLLM Proxy Configuration v1.0.0
+# Purpose: Unified gateway for multi-model AI orchestration with cost optimization
+
+model_list:
+  # Tier 1: Local Models (Cost: $0)
+  - model_name: local-llama-13b
+    litellm_params:
+      model: ollama/llama2:13b
+      api_base: http://localhost:11434
+      timeout: 60
+      max_retries: 3
+    model_info:
+      tier: 1
+      capabilities: ["text-generation", "summarization"]
+      max_tokens: 4096
+      cost_per_million_tokens: 0.0
+
+  - model_name: local-codellama-13b
+    litellm_params:
+      model: ollama/codellama:13b
+      api_base: http://localhost:11434
+      timeout: 60
+      max_retries: 3
+    model_info:
+      tier: 1
+      capabilities: ["code-generation", "code-analysis"]
+      max_tokens: 8192
+      cost_per_million_tokens: 0.0
+
+  - model_name: local-mistral-7b
+    litellm_params:
+      model: ollama/mistral:7b
+      api_base: http://localhost:11434
+      timeout: 45
+      max_retries: 3
+    model_info:
+      tier: 1
+      capabilities: ["text-generation", "reasoning"]
+      max_tokens: 4096
+      cost_per_million_tokens: 0.0
+
+  # Tier 2: Efficient Cloud Models
+  - model_name: gpt-3.5-turbo
+    litellm_params:
+      model: openai/gpt-3.5-turbo-0125
+      api_key: os.environ/OPENAI_API_KEY
+      organization: os.environ/OPENAI_ORG_ID
+      max_retries: 3
+      timeout: 30
+    model_info:
+      tier: 2
+      cost_per_million_tokens: 0.50
+      capabilities: ["text-generation", "function-calling", "json-mode"]
+      max_tokens: 16384
+      supports_vision: false
+      supports_function_calling: true
+
+  - model_name: claude-3-haiku
+    litellm_params:
+      model: anthropic/claude-3-haiku-20240307
+      api_key: os.environ/ANTHROPIC_API_KEY
+      max_retries: 3
+      timeout: 30
+    model_info:
+      tier: 2
+      cost_per_million_tokens: 0.25
+      capabilities: ["text-generation", "analysis", "reasoning"]
+      max_tokens: 200000
+      supports_vision: false
+      supports_function_calling: false
+
+  - model_name: gemini-1.5-flash
+    litellm_params:
+      model: gemini/gemini-1.5-flash
+      api_key: os.environ/GOOGLE_API_KEY
+      max_retries: 3
+      timeout: 30
+    model_info:
+      tier: 2
+      cost_per_million_tokens: 0.35
+      capabilities: ["text-generation", "vision", "reasoning"]
+      max_tokens: 32768
+      supports_vision: true
+      supports_function_calling: true
+
+  # Tier 3: Premium Models
+  - model_name: gpt-4-turbo
+    litellm_params:
+      model: openai/gpt-4-0125-preview
+      api_key: os.environ/OPENAI_API_KEY
+      organization: os.environ/OPENAI_ORG_ID
+      max_retries: 2
+      timeout: 120
+    model_info:
+      tier: 3
+      cost_per_million_tokens: 10.00
+      capabilities: ["complex-reasoning", "vision", "function-calling", "json-mode"]
+      max_tokens: 128000
+      supports_vision: true
+      supports_function_calling: true
+
+  - model_name: claude-3-sonnet
+    litellm_params:
+      model: anthropic/claude-3-sonnet-20240229
+      api_key: os.environ/ANTHROPIC_API_KEY
+      max_retries: 2
+      timeout: 120
+    model_info:
+      tier: 3
+      cost_per_million_tokens: 3.00
+      capabilities: ["complex-reasoning", "analysis", "coding"]
+      max_tokens: 200000
+      supports_vision: false
+      supports_function_calling: false
+
+  - model_name: claude-3-opus
+    litellm_params:
+      model: anthropic/claude-3-opus-20240229
+      api_key: os.environ/ANTHROPIC_API_KEY
+      max_retries: 2
+      timeout: 120
+    model_info:
+      tier: 3
+      cost_per_million_tokens: 15.00
+      capabilities: ["complex-reasoning", "coding", "analysis", "creative-writing"]
+      max_tokens: 200000
+      supports_vision: false
+      supports_function_calling: false
+
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+      organization: os.environ/OPENAI_ORG_ID
+      max_retries: 2
+      timeout: 120
+    model_info:
+      tier: 3
+      cost_per_million_tokens: 5.00
+      capabilities: ["complex-reasoning", "vision", "function-calling", "multimodal"]
+      max_tokens: 128000
+      supports_vision: true
+      supports_function_calling: true
+
+  # Tier 4: Specialized Models
+  - model_name: embedding-ada-002
+    litellm_params:
+      model: openai/text-embedding-ada-002
+      api_key: os.environ/OPENAI_API_KEY
+      max_retries: 3
+      timeout: 30
+    model_info:
+      tier: 4
+      cost_per_million_tokens: 0.10
+      capabilities: ["embedding"]
+      max_tokens: 8191
+      output_dimensions: 1536
+      supports_vision: false
+      supports_function_calling: false
+
+  - model_name: whisper-1
+    litellm_params:
+      model: openai/whisper-1
+      api_key: os.environ/OPENAI_API_KEY
+      max_retries: 3
+      timeout: 60
+    model_info:
+      tier: 4
+      cost_per_million_tokens: 6.00  # Per hour of audio
+      capabilities: ["speech-to-text", "transcription"]
+      max_tokens: null
+      supports_vision: false
+      supports_function_calling: false
+
+  - model_name: dall-e-3
+    litellm_params:
+      model: openai/dall-e-3
+      api_key: os.environ/OPENAI_API_KEY
+      max_retries: 2
+      timeout: 120
+    model_info:
+      tier: 4
+      cost_per_million_tokens: 40.00  # Per image
+      capabilities: ["image-generation"]
+      max_tokens: null
+      supports_vision: false
+      supports_function_calling: false
+
+# Router Configuration
+router_settings:
+  routing_strategy: "cost-optimized"  # Options: cost-optimized, latency-optimized, capability-based, quality-optimized
+  enable_fallbacks: true
+  log_requests: true
+
+  # Fallback chains by use case
+  fallback_chains:
+    default:
+      - local-llama-13b
+      - gpt-3.5-turbo
+      - claude-3-haiku
+      - gpt-4-turbo
+      - claude-3-opus
+
+    coding:
+      - local-codellama-13b
+      - gpt-3.5-turbo
+      - claude-3-sonnet
+      - gpt-4-turbo
+      - claude-3-opus
+
+    reasoning:
+      - local-mistral-7b
+      - claude-3-haiku
+      - claude-3-sonnet
+      - gpt-4-turbo
+      - claude-3-opus
+
+    vision:
+      - gemini-1.5-flash
+      - gpt-4-turbo
+      - gpt-4o
+
+    embedding:
+      - embedding-ada-002
+
+  # Model selection rules based on request characteristics
+  model_selection_rules:
+    - condition: "tokens < 1000 AND complexity == 'low'"
+      models: ["local-llama-13b", "local-mistral-7b"]
+      description: "Simple short requests use local models"
+
+    - condition: "tokens < 2000 AND complexity == 'medium'"
+      models: ["gpt-3.5-turbo", "claude-3-haiku", "gemini-1.5-flash"]
+      description: "Medium complexity requests use efficient cloud models"
+
+    - condition: "complexity == 'high' OR tokens > 10000"
+      models: ["gpt-4-turbo", "claude-3-sonnet", "claude-3-opus"]
+      description: "Complex or long requests use premium models"
+
+    - condition: "task_type == 'code_generation' OR task_type == 'code_analysis'"
+      models: ["local-codellama-13b", "gpt-4-turbo", "claude-3-sonnet"]
+      description: "Code tasks use specialized models"
+
+    - condition: "task_type == 'creative_writing'"
+      models: ["claude-3-opus", "gpt-4-turbo"]
+      description: "Creative tasks use high-quality models"
+
+    - condition: "task_type == 'reasoning' OR task_type == 'problem_solving'"
+      models: ["claude-3-opus", "gpt-4-turbo", "gpt-4o"]
+      description: "Reasoning tasks use top-tier models"
+
+    - condition: "has_images == true"
+      models: ["gpt-4-turbo", "gpt-4o", "gemini-1.5-flash"]
+      description: "Vision tasks use multimodal models"
+
+    - condition: "function_calling == true"
+      models: ["gpt-3.5-turbo", "gpt-4-turbo", "gpt-4o", "gemini-1.5-flash"]
+      description: "Function calling uses compatible models"
+
+    - condition: "speed_priority == 'high'"
+      models: ["gpt-3.5-turbo", "claude-3-haiku", "gemini-1.5-flash"]
+      description: "Speed-critical requests use fast models"
+
+# Load Balancing Configuration
+load_balancing:
+  strategy: "round_robin"  # Options: round_robin, least_connections, weighted, health_based
+  health_check_interval: 30  # seconds
+  max_retries_per_model: 3
+  retry_delay: 1  # seconds
+  circuit_breaker:
+    failure_threshold: 5
+    recovery_timeout: 60  # seconds
+    half_open_max_requests: 3
+
+# General Settings
+general_settings:
+  proxy_port: 8000
+  proxy_host: "0.0.0.0"
+  num_workers: 4
+  max_request_size: "100MB"
+  request_timeout: 300  # seconds
+
+  # Database Configuration
+  database_url: "postgresql://litellm:password@localhost:5432/litellm_db"
+  database_connection_pool_size: 10
+  database_max_overflow: 20
+
+  # Caching Configuration
+  cache: true
+  cache_type: "redis"
+  redis_host: "localhost"
+  redis_port: 6379
+  redis_db: 0
+  redis_password: null
+  cache_ttl: 3600  # 1 hour
+  cache_size_limit: "1GB"
+
+  # Enable semantic caching for similar requests
+  semantic_caching:
+    enabled: true
+    similarity_threshold: 0.95
+    embedding_model: "embedding-ada-002"
+    max_cache_entries: 10000
+
+  # Monitoring and Observability
+  telemetry: true
+  prometheus_port: 9090
+  prometheus_metrics: true
+  jaeger_endpoint: "http://localhost:14268/api/traces"
+  log_level: "INFO"
+
+  # Request logging
+  log_requests: true
+  log_responses: true
+  log_request_headers: false  # Security: Don't log sensitive headers
+
+  # Health checks
+  health_check_endpoint: "/health"
+  readiness_check_endpoint: "/ready"
+
+  # Rate Limiting
+  max_parallel_requests: 100
+  max_requests_per_minute: 1000
+  max_requests_per_hour: 10000
+  max_requests_per_day: 100000
+
+  # Rate limiting by user/API key
+  user_rate_limits:
+    default:
+      requests_per_minute: 60
+      requests_per_hour: 1000
+      requests_per_day: 10000
+
+    premium:
+      requests_per_minute: 300
+      requests_per_hour: 5000
+      requests_per_day: 50000
+
+    enterprise:
+      requests_per_minute: 1000
+      requests_per_hour: 20000
+      requests_per_day: 200000
+
+# Cost Management
+cost_tracking:
+  enabled: true
+  currency: "USD"
+
+  # Budget controls
+  global_budget:
+    daily_limit: 1000.00
+    monthly_limit: 20000.00
+    alert_thresholds: [0.8, 0.9, 0.95]  # Alert at 80%, 90%, 95%
+
+  # Per-user budget controls
+  user_budgets:
+    default:
+      daily_limit: 10.00
+      monthly_limit: 100.00
+
+    premium:
+      daily_limit: 100.00
+      monthly_limit: 1000.00
+
+    enterprise:
+      daily_limit: 500.00
+      monthly_limit: 10000.00
+
+  # Cost optimization settings
+  cost_optimization:
+    enabled: true
+    prefer_cheaper_models: true
+    max_cost_per_request: 1.00
+    cost_threshold_warnings: true
+
+  # Webhook for cost alerts
+  alert_webhooks:
+    - url: "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+      events: ["budget_threshold", "daily_limit", "monthly_limit"]
+    - url: "https://api.pagerduty.com/incidents"
+      events: ["budget_exceeded", "service_down"]
+
+# Security Configuration
+security:
+  # API Key management
+  master_key: "os.environ/LITELLM_MASTER_KEY"
+
+  # Authentication
+  auth_strategy: "api_key"  # Options: api_key, oauth2, jwt
+  api_key_header: "Authorization"
+  api_key_prefix: "Bearer "
+
+  # User management
+  user_config:
+    admin_users: ["admin@company.com"]
+    require_api_key: true
+    generate_key_on_first_request: false
+
+  # Request validation
+  validate_requests: true
+  max_input_length: 1000000  # 1M characters
+  block_unsafe_content: true
+
+  # CORS settings
+  cors:
+    enabled: true
+    allow_origins: ["*"]
+    allow_methods: ["GET", "POST", "OPTIONS"]
+    allow_headers: ["*"]
+    max_age: 86400
+
+# Model-specific overrides
+model_overrides:
+  "gpt-4-turbo":
+    max_tokens: 4096  # Override default
+    temperature: 0.7
+    top_p: 0.9
+    frequency_penalty: 0.0
+    presence_penalty: 0.0
+
+  "claude-3-opus":
+    max_tokens: 4096
+    temperature: 0.8
+
+  "local-llama-13b":
+    temperature: 0.9
+    repeat_penalty: 1.1
+    top_k: 40
+    top_p: 0.9
+
+# Fallback and retry configuration
+reliability:
+  # Global retry settings
+  max_retries: 3
+  retry_delay_base: 1.0  # seconds
+  retry_delay_multiplier: 2.0
+  retry_delay_max: 60.0  # seconds
+
+  # Model-specific retry settings
+  model_retry_config:
+    "gpt-4-turbo":
+      max_retries: 2
+      retry_delay_base: 2.0
+
+    "claude-3-opus":
+      max_retries: 2
+      retry_delay_base: 3.0
+
+    "local-llama-13b":
+      max_retries: 5
+      retry_delay_base: 0.5
+
+# Development and testing
+development:
+  debug_mode: false
+  mock_responses: false
+  test_endpoints: false
+
+  # Mock responses for testing
+  mock_config:
+    enabled: false
+    response_delay: 0.1  # seconds
+    failure_rate: 0.0  # 0-1, probability of mock failures
+
+# Maintenance and operations
+maintenance:
+  # Automatic cleanup
+  cleanup_old_logs: true
+  log_retention_days: 30
+  cache_cleanup_interval: 3600  # seconds
+
+  # Graceful shutdown
+  shutdown_timeout: 30  # seconds
+  health_check_grace_period: 10  # seconds
+
+  # Backup and recovery
+  backup_enabled: false
+  backup_interval: 86400  # daily
+  backup_retention: 7  # days
+
+# Custom hooks and extensions
+hooks:
+  # Pre-request hooks
+  pre_request:
+    - name: "request_validation"
+      enabled: true
+    - name: "user_authentication"
+      enabled: true
+    - name: "rate_limiting"
+      enabled: true
+
+  # Post-request hooks
+  post_request:
+    - name: "response_logging"
+      enabled: true
+    - name: "cost_tracking"
+      enabled: true
+    - name: "metrics_collection"
+      enabled: true
+
+  # Error handling hooks
+  error_handling:
+    - name: "retry_logic"
+      enabled: true
+    - name: "fallback_routing"
+      enabled: true
+    - name: "error_notification"
+      enabled: true
+
+# Environment-specific configurations
+environments:
+  development:
+    log_level: "DEBUG"
+    cache: false
+    telemetry: false
+    cost_tracking: false
+
+  staging:
+    log_level: "INFO"
+    cache: true
+    telemetry: true
+    cost_tracking: true
+    user_budgets:
+      default:
+        daily_limit: 1.00
+
+  production:
+    log_level: "WARNING"
+    cache: true
+    telemetry: true
+    cost_tracking: true
+    max_parallel_requests: 1000
+    user_rate_limits:
+      default:
+        requests_per_minute: 100

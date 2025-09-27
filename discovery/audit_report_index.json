@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "total_shards": 1,
+    "prefix": "audit_report",
+    "max_shard_size": 1048576
+  },
+  "shards": [
+    {
+      "path": "audit_report_shard_000.json",
+      "size": 83636,
+      "keys": [
+        "audit_metadata",
+        "executive_summary",
+        "discovery_findings",
+        "analysis_findings",
+        "security_findings",
+        "performance_findings",
+        "issue_prioritization",
+        "recommendations",
+        "compliance_assessment",
+        "next_steps",
+        "improvement_opportunities",
+        "autonomy_policy"
+      ]
+    }
+  ],
+  "key_map": {
+    "audit_metadata": 0,
+    "executive_summary": 0,
+    "discovery_findings": 0,
+    "analysis_findings": 0,
+    "security_findings": 0,
+    "performance_findings": 0,
+    "issue_prioritization": 0,
+    "recommendations": 0,
+    "compliance_assessment": 0,
+    "next_steps": 0,
+    "improvement_opportunities": 0,
+    "autonomy_policy": 0
+  }
+}

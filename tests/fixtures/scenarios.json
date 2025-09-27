@@ -1,0 +1,24 @@
+{
+  "scenarios": [
+    {"id": 1, "name": "Document summarization", "expected_success": true},
+    {"id": 2, "name": "Code review assistance", "expected_success": true},
+    {"id": 3, "name": "Incident triage", "expected_success": true},
+    {"id": 4, "name": "Chat escalation", "expected_success": true},
+    {"id": 5, "name": "Knowledge graph enrichment", "expected_success": true},
+    {"id": 6, "name": "Root cause analysis", "expected_success": true},
+    {"id": 7, "name": "Compliance summarization", "expected_success": true},
+    {"id": 8, "name": "Security alert tuning", "expected_success": true},
+    {"id": 9, "name": "Workflow generation", "expected_success": true},
+    {"id": 10, "name": "Sandbox evaluation", "expected_success": true},
+    {"id": 11, "name": "Prompt guardrail tuning", "expected_success": true},
+    {"id": 12, "name": "Policy extraction", "expected_success": true},
+    {"id": 13, "name": "Custom extension bootstrap", "expected_success": true},
+    {"id": 14, "name": "Agent fallback routing", "expected_success": true},
+    {"id": 15, "name": "Observability pipeline test", "expected_success": true},
+    {"id": 16, "name": "Latency tuning", "expected_success": true},
+    {"id": 17, "name": "Speech transcription", "expected_success": true},
+    {"id": 18, "name": "Model selection", "expected_success": true},
+    {"id": 19, "name": "Legacy system interface", "expected_success": false},
+    {"id": 20, "name": "Edge deployment validation", "expected_success": false}
+  ]
+}

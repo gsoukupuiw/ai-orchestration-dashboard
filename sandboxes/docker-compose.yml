@@ -1,0 +1,175 @@
+# Docker Sandbox Configuration
+# Production-grade container isolation for secure code execution
+
+version: '3.8'
+
+services:
+  # Python execution sandbox
+  python-sandbox:
+    image: python:3.11-slim
+    container_name: ai_python_sandbox
+    restart: unless-stopped
+    networks:
+      - sandbox_network
+    volumes:
+      - sandbox_temp:/app/temp:ro
+      - ./scripts:/app/scripts:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SANDBOX_MODE=true
+    security_opt:
+      - no-new-privileges:true
+      - apparmor:docker-default
+      - seccomp:default
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    mem_limit: 512m
+    cpus: 0.5
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/tmp
+    command: ["python", "-c", "print('Sandbox ready')"]
+
+  # JavaScript/Node.js execution sandbox
+  node-sandbox:
+    image: node:18-alpine
+    container_name: ai_node_sandbox
+    restart: unless-stopped
+    networks:
+      - sandbox_network
+    volumes:
+      - sandbox_temp:/app/temp:ro
+      - ./scripts:/app/scripts:ro
+    environment:
+      - NODE_ENV=sandbox
+    security_opt:
+      - no-new-privileges:true
+      - apparmor:docker-default
+      - seccomp:default
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    cpus: 0.5
+    read_only: true
+    tmpfs:
+      - /tmp
+    command: ["node", "-e", "console.log('Sandbox ready')"]
+
+  # Go execution sandbox
+  go-sandbox:
+    image: golang:1.21-alpine
+    container_name: ai_go_sandbox
+    restart: unless-stopped
+    networks:
+      - sandbox_network
+    volumes:
+      - sandbox_temp:/app/temp:ro
+      - ./scripts:/app/scripts:ro
+    environment:
+      - GO111MODULE=on
+      - CGO_ENABLED=0
+    security_opt:
+      - no-new-privileges:true
+      - apparmor:docker-default
+      - seccomp:default
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    cpus: 0.5
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /go/pkg
+    command: ["go", "version"]
+
+  # Rust execution sandbox
+  rust-sandbox:
+    image: rust:1.73-slim
+    container_name: ai_rust_sandbox
+    restart: unless-stopped
+    networks:
+      - sandbox_network
+    volumes:
+      - sandbox_temp:/app/temp:ro
+      - ./scripts:/app/scripts:ro
+    environment:
+      - RUST_BACKTRACE=1
+    security_opt:
+      - no-new-privileges:true
+      - apparmor:docker-default
+      - seccomp:default
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    cpus: 0.5
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /usr/local/cargo/registry
+    command: ["rustc", "--version"]
+
+  # Code analysis sandbox (for static analysis and linting)
+  analysis-sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile.analysis
+    container_name: ai_analysis_sandbox
+    restart: unless-stopped
+    networks:
+      - sandbox_network
+    volumes:
+      - sandbox_temp:/app/temp:ro
+      - ./analysis_results:/app/results:rw
+    security_opt:
+      - no-new-privileges:true
+      - apparmor:docker-default
+      - seccomp:default
+    cap_drop:
+      - ALL
+    mem_limit: 1g
+    cpus: 1.0
+    read_only: true
+    tmpfs:
+      - /tmp
+
+networks:
+  sandbox_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+    internal: true  # No external network access
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+      com.docker.network.bridge.enable_icc: "false"
+
+volumes:
+  sandbox_temp:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: size=100m,mode=1777
+
+# Security policies
+x-security-policy: &security_policy
+  labels:
+    - "com.ai-orchestration.sandbox=true"
+    - "com.ai-orchestration.security-level=high"
+    - "com.ai-orchestration.network-isolation=complete"
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+      labels: "com.ai-orchestration.sandbox"
+  healthcheck:
+    test: ["CMD", "echo", "healthy"]
+    interval: 30s
+    timeout: 3s
+    retries: 3

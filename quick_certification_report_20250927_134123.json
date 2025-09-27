@@ -1,0 +1,60 @@
+{
+  "timestamp": "2025-09-27T13:41:23.012608",
+  "overall_score": 75.0,
+  "certification_level": "NEEDS_MAJOR_WORK",
+  "total_execution_time": 8.461450338363647,
+  "summary": {
+    "total_tests": 4,
+    "passed_tests": 3,
+    "failed_tests": 1
+  },
+  "test_results": [
+    {
+      "test_name": "Infrastructure",
+      "status": "PASS",
+      "score": 100.0,
+      "details": {
+        "qdrant_working": true,
+        "neo4j_working": true,
+        "sandbox_working": true
+      },
+      "execution_time": 7.295618534088135
+    },
+    {
+      "test_name": "Security",
+      "status": "PASS",
+      "score": 100.0,
+      "details": {
+        "normal_request_allowed": true,
+        "malicious_request_blocked": true
+      },
+      "execution_time": 0.0009765625
+    },
+    {
+      "test_name": "Performance",
+      "status": "FAIL",
+      "score": 0.0,
+      "details": {
+        "error": "3 validation errors for SearchRequest\nvector.list[float]\n  Input should be a valid list [type=list_type, input_value='performance test', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/list_type\nvector.NamedVector\n  Input should be a valid dictionary or instance of NamedVector [type=model_type, input_value='performance test', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/model_type\nvector.NamedSparseVector\n  Input should be a valid dictionary or instance of NamedSparseVector [type=model_type, input_value='performance test', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/model_type"
+      },
+      "execution_time": 1.163151741027832
+    },
+    {
+      "test_name": "Backup Systems",
+      "status": "PASS",
+      "score": 100.0,
+      "details": {
+        "backup_configs": 5,
+        "backup_status": {
+          "total_configs": 5,
+          "total_backups": 0,
+          "recent_backups": 0,
+          "running_backups": 0,
+          "total_backup_size": 0,
+          "success_rate": 0.0
+        }
+      },
+      "execution_time": 0.00038170814514160156
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "failover_events": [
+    {"timestamp": "2025-09-24T10:00:00Z", "latency_ms": 620},
+    {"timestamp": "2025-09-24T11:00:00Z", "latency_ms": 810},
+    {"timestamp": "2025-09-24T12:00:00Z", "latency_ms": 940},
+    {"timestamp": "2025-09-24T13:00:00Z", "latency_ms": 1030},
+    {"timestamp": "2025-09-24T14:00:00Z", "latency_ms": 870},
+    {"timestamp": "2025-09-24T15:00:00Z", "latency_ms": 990},
+    {"timestamp": "2025-09-24T16:00:00Z", "latency_ms": 1110},
+    {"timestamp": "2025-09-24T17:00:00Z", "latency_ms": 1240},
+    {"timestamp": "2025-09-24T18:00:00Z", "latency_ms": 970},
+    {"timestamp": "2025-09-24T19:00:00Z", "latency_ms": 880}
+  ]
+}

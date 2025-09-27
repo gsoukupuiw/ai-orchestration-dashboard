@@ -1,0 +1,23 @@
+{
+  "timestamp": "2025-09-27T03:04:40.416802",
+  "environment": "cloud",
+  "system_info": {
+    "cpu_count": 24,
+    "memory_gb": 63.45920944213867,
+    "cpu_percent": 17.4,
+    "memory_percent": 63.3
+  },
+  "performance_metrics": {
+    "total_requests": 100,
+    "total_time_s": 1.037632703781128,
+    "mean_latency_ms": 10.374049999809358,
+    "median_latency_ms": 10.967950001941063,
+    "p95_latency_ms": 16.683800000464544,
+    "p99_latency_ms": 20.319399998697918,
+    "min_latency_ms": 5.754500001785345,
+    "max_latency_ms": 20.319399998697918,
+    "throughput_rps": 96.37321533486805,
+    "target_p95_ms": 8000,
+    "meets_target": true
+  }
+}

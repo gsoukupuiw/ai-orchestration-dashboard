@@ -1,0 +1,29 @@
+{
+  "timestamp": "2025-09-27T03:45:59.303067",
+  "test_results": {
+    "qdrant": {
+      "status": "unhealthy",
+      "error": "API endpoints not responding"
+    },
+    "neo4j": {
+      "status": "healthy",
+      "test_query": "Hello Neo4j",
+      "components": 1,
+      "connection": "successful"
+    },
+    "redis": {
+      "status": "healthy",
+      "ping": true,
+      "set_get_test": true,
+      "version": "7.4.5",
+      "uptime": 77
+    }
+  },
+  "summary": {
+    "total_services": 3,
+    "healthy_services": 2,
+    "success_rate": 0.6666666666666666,
+    "all_healthy": false,
+    "total_test_time_seconds": 1.4808740615844727
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "models": {
+    "llama3.2": {
+      "name": "llama3.2:latest",
+      "model_type": "llama",
+      "context_length": 8192,
+      "gpu_layers": 32,
+      "threads": 8
+    },
+    "codellama": {
+      "name": "codellama:7b",
+      "model_type": "codellama",
+      "context_length": 4096,
+      "gpu_layers": 32,
+      "threads": 8
+    }
+  },
+  "inference": {
+    "default_model": "llama3.2",
+    "max_concurrent": 4,
+    "timeout_seconds": 30,
+    "cache_ttl_seconds": 300,
+    "enable_gpu": true
+  },
+  "security": {
+    "egress_deny": true,
+    "sandbox_mode": true,
+    "audit_all_requests": true,
+    "max_request_size": 32768
+  },
+  "monitoring": {
+    "enable_metrics": true,
+    "log_level": "INFO",
+    "health_check_interval": 30
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "mode": "SUGGEST",
+  "human_review_required": true,
+  "auto_implementation": false,
+  "risk_thresholds": {
+    "low": 0.3,
+    "medium": 0.6,
+    "high": 0.8
+  },
+  "approval_timeouts": {
+    "low_risk": 7,
+    "medium_risk": 3,
+    "high_risk": 1
+  },
+  "security_requirements": {
+    "prompt_injection_defense_min": 95.0,
+    "audit_logging": true,
+    "human_oversight": true,
+    "sandbox_only": true
+  },
+  "notification_settings": {
+    "slack_webhook": null,
+    "email_addresses": [],
+    "dashboard_alerts": true
+  }
+}
